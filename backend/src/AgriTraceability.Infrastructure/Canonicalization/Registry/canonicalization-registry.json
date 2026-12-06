@@ -1,0 +1,70 @@
+{
+  "registryVersion": "1",
+  "profiles": [
+    {
+      "schemaVersion": "1.0",
+      "canonicalizationVersion": "1.0",
+      "hashAlgorithm": "SHA-256",
+      "supportedEventTypes": [
+        "BATCH_CREATED",
+        "TRANSFER_CREATED",
+        "RECEIVED",
+        "TRANSFER_CONFIRMED",
+        "PROCESSED",
+        "QUALITY_CHECKED",
+        "RECALLED",
+        "TRANSPORTED"
+      ],
+      "payloadSchemaReferences": {
+        "BATCH_CREATED": "payload-schemas/1.0/batch-created.schema.json",
+        "TRANSFER_CREATED": "payload-schemas/1.0/transfer-created.schema.json",
+        "RECEIVED": "payload-schemas/1.0/received.schema.json",
+        "TRANSFER_CONFIRMED": "payload-schemas/1.0/transfer-confirmed.schema.json",
+        "PROCESSED": "payload-schemas/1.0/processed.schema.json",
+        "QUALITY_CHECKED": "payload-schemas/1.0/quality-checked.schema.json",
+        "RECALLED": "payload-schemas/1.0/recalled.schema.json",
+        "TRANSPORTED": "payload-schemas/1.0/transported.schema.json"
+      },
+      "notEnabledEventTypes": [
+        "HARVESTED",
+        "DRIED",
+        "PACKAGED",
+        "DISTRIBUTED"
+      ],
+      "canonicalizationRules": "docs/architecture/11-canonicalization-specification.md",
+      "decimalProfiles": {
+        "quantity": {
+          "representation": "string",
+          "databaseType": "DECIMAL(18,3)",
+          "maximumUnitDecimalPrecision": 3,
+          "canonicalScale": 3,
+          "rounding": "reject",
+          "truncation": "reject"
+        },
+        "temperatureC": {
+          "representation": "string",
+          "databaseType": "DECIMAL(8,2)",
+          "status": "NOT_ENABLED",
+          "canonicalScale": null,
+          "businessRange": null
+        },
+        "humidityPercent": {
+          "representation": "string",
+          "databaseType": "DECIMAL(5,2)",
+          "status": "NOT_ENABLED",
+          "canonicalScale": null,
+          "businessRange": null
+        }
+      },
+      "timestampProfile": {
+        "requireTimezone": true,
+        "accept": [
+          "Z",
+          "explicit-offset"
+        ],
+        "canonicalFormat": "yyyy-MM-ddTHH:mm:ss.fffZ",
+        "rejectAboveMillisecondPrecision": true
+      }
+    }
+  ]
+}

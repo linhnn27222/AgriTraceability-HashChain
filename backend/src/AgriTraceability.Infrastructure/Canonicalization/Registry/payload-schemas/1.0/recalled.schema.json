@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RECALLED Payload Schema 1.0",
+  "type": "object",
+  "required": ["RecallId", "Reason", "Status"],
+  "additionalProperties": false,
+  "properties": {
+    "RecallId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "Reason": {"type": "string", "minLength": 1, "maxLength": 2000},
+    "PublicReason": {"type": ["string", "null"], "maxLength": 2000},
+    "PublicInstruction": {"type": ["string", "null"], "maxLength": 2000},
+    "Status": {"type": "string", "const": "OPEN"}
+  }
+}

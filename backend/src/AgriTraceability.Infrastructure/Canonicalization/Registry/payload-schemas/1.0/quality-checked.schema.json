@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "QUALITY_CHECKED Payload Schema 1.0",
+  "type": "object",
+  "required": ["InspectionId", "ResultStatus"],
+  "additionalProperties": false,
+  "properties": {
+    "LocationText": {"type": ["string", "null"], "maxLength": 500},
+    "Description": {"type": ["string", "null"], "maxLength": 2000},
+    "IsPublic": {"type": "boolean"},
+    "InspectionId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "CriteriaName": {"type": "string", "maxLength": 255},
+    "ResultStatus": {"type": "string", "enum": ["PENDING", "PASSED", "FAILED", "PENDING_ACTION"]},
+    "ResultDescription": {"type": ["string", "null"], "maxLength": 2000},
+    "EvidenceReference": {"type": ["string", "null"], "maxLength": 1000}
+  }
+}

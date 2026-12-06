@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RECEIVED Payload Schema 1.0",
+  "type": "object",
+  "required": ["TransferRequestId", "TransferLineId", "TransferReceiptId", "AcceptedQuantity", "RejectedQuantity", "UnitId"],
+  "additionalProperties": false,
+  "properties": {
+    "LocationText": {"type": ["string", "null"], "maxLength": 500},
+    "Description": {"type": ["string", "null"], "maxLength": 2000},
+    "IsPublic": {"type": "boolean"},
+    "TransferRequestId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "TransferLineId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "TransferReceiptId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "AcceptedQuantity": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,3})?$"},
+    "RejectedQuantity": {"type": "string", "pattern": "^(?:0|[1-9][0-9]*)(?:\\.[0-9]{1,3})?$"},
+    "UnitId": {"type": "integer", "minimum": 1, "maximum": 32767},
+    "Reason": {"type": ["string", "null"], "maxLength": 1000}
+  }
+}

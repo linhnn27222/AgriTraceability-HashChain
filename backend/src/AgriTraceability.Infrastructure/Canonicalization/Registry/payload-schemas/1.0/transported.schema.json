@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TRANSPORTED Payload Schema 1.0",
+  "type": "object",
+  "required": ["ShipmentId", "ShipmentEventId", "ShipmentEventType"],
+  "additionalProperties": false,
+  "properties": {
+    "ShipmentId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "ShipmentEventId": {"type": "string", "pattern": "^[1-9][0-9]*$"},
+    "ShipmentEventType": {"type": "string", "enum": ["DISPATCHED", "IN_TRANSIT", "ARRIVED", "HANDED_OVER"]},
+    "TemperatureC": {"type": ["string", "null"]},
+    "HumidityPercent": {"type": ["string", "null"]},
+    "Note": {"type": ["string", "null"], "maxLength": 2000}
+  }
+}

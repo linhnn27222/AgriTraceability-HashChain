@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agritraceability.local/schemas/canonicalization-registry.schema.json",
+  "title": "AgriTraceability Canonicalization Registry",
+  "type": "object",
+  "required": [
+    "registryVersion",
+    "profiles"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "registryVersion": {
+      "type": "string",
+      "const": "1"
+    },
+    "profiles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/profile"
+      }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "required": [
+        "schemaVersion",
+        "canonicalizationVersion",
+        "hashAlgorithm",
+        "supportedEventTypes",
+        "payloadSchemaReferences",
+        "notEnabledEventTypes",
+        "canonicalizationRules",
+        "decimalProfiles",
+        "timestampProfile"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "schemaVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "canonicalizationVersion": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+$"
+        },
+        "hashAlgorithm": {
+          "const": "SHA-256"
+        },
+        "supportedEventTypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "BATCH_CREATED",
+              "TRANSFER_CREATED",
+              "RECEIVED",
+              "TRANSFER_CONFIRMED",
+              "PROCESSED",
+              "QUALITY_CHECKED"
+            ]
+          }
+        },
+        "payloadSchemaReferences": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^payload-schemas/[0-9]+\\.[0-9]+/[a-z0-9-]+\\.schema\\.json$"
+          }
+        },
+        "notEnabledEventTypes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "HARVESTED",
+              "DRIED",
+              "PACKAGED",
+              "TRANSPORTED",
+              "DISTRIBUTED",
+              "RECALLED"
+            ]
+          }
+        },
+        "canonicalizationRules": {
+          "type": "string",
+          "minLength": 1
+        },
+        "decimalProfiles": {
+          "type": "object",
+          "required": [
+            "quantity",
+            "temperatureC",
+            "humidityPercent"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "quantity": {
+              "$ref": "#/$defs/quantityDecimalProfile"
+            },
+            "temperatureC": {
+              "$ref": "#/$defs/notEnabledDecimalProfile"
+            },
+            "humidityPercent": {
+              "$ref": "#/$defs/notEnabledDecimalProfile"
+            }
+          }
+        },
+        "timestampProfile": {
+          "type": "object",
+          "required": [
+            "requireTimezone",
+            "accept",
+            "canonicalFormat",
+            "rejectAboveMillisecondPrecision"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "requireTimezone": {
+              "const": true
+            },
+            "accept": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "Z",
+                  "explicit-offset"
+                ]
+              }
+            },
+            "canonicalFormat": {
+              "const": "yyyy-MM-ddTHH:mm:ss.fffZ"
+            },
+            "rejectAboveMillisecondPrecision": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    "quantityDecimalProfile": {
+      "type": "object",
+      "required": [
+        "representation",
+        "databaseType",
+        "maximumUnitDecimalPrecision",
+        "canonicalScale",
+        "rounding",
+        "truncation"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "representation": {
+          "const": "string"
+        },
+        "databaseType": {
+          "const": "DECIMAL(18,3)"
+        },
+        "maximumUnitDecimalPrecision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "canonicalScale": {
+          "const": 3
+        },
+        "rounding": {
+          "const": "reject"
+        },
+        "truncation": {
+          "const": "reject"
+        }
+      }
+    },
+    "notEnabledDecimalProfile": {
+      "type": "object",
+      "required": [
+        "representation",
+        "databaseType",
+        "status",
+        "canonicalScale",
+        "businessRange"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "representation": {
+          "const": "string"
+        },
+        "databaseType": {
+          "enum": [
+            "DECIMAL(8,2)",
+            "DECIMAL(5,2)"
+          ]
+        },
+        "status": {
+          "const": "NOT_ENABLED"
+        },
+        "canonicalScale": {
+          "type": "null"
+        },
+        "businessRange": {
+          "type": "null"
+        }
+      }
+    }
+  }
+}

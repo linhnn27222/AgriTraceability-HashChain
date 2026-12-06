@@ -1,0 +1,11 @@
+@AgriTraceability.API_HostAddress = http://localhost:5180
+
+GET {{AgriTraceability.API_HostAddress}}/health
+Accept: application/json
+
+###
+
+GET {{AgriTraceability.API_HostAddress}}/swagger/v1/swagger.json
+Accept: application/json
+
+###
